@@ -33,6 +33,11 @@ body{
     margin:8px 0;
 }
 
+.correct-option{
+    color:green;
+    font-weight:bold;
+}
+
 button{
     background:#2563eb;
     color:white;
@@ -299,7 +304,7 @@ function App() {
     const [submitted,setSubmitted] = React.useState(false);
 
     const handleChange = (index,value)=>{
-        setAnswers({...answers,value});
+        setAnswers({...answers,[index]:value});
     };
 
     const calculateScore = ()=>{
@@ -319,7 +324,10 @@ function App() {
                     <h3>{q.question}</h3>
 
                     {Object.entries(q.options).map(([key,value])=>(
-                        <div className="option" key={key}>
+                        <div
+                            className={`option ${submitted && key === q.answer ? "correct-option" : ""}`}
+                            key={key}
+                        >
                             <label>
                                 <input
                                     type="radio"
@@ -337,11 +345,11 @@ function App() {
                     {submitted && (
                         answers[index] === q.answer ? (
                             <p className="correct">
-                                ✅ Correto
+                                ✅ Resposta certa
                             </p>
                         ) : (
                             <p className="wrong">
-                                ❌ Errado. Resposta correta: {q.answer}
+                                ❌ Errado. <span className="correct">Resposta certa: {q.answer}</span>
                             </p>
                         )
                     )}
